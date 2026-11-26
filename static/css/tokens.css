@@ -1,0 +1,30 @@
+:root {
+  color-scheme: dark;
+  --ink-950: #080d18;
+  --ink-900: #0d1422;
+  --ink-800: #151f31;
+  --ink-700: #202c40;
+  --line-soft: #344158;
+  --paper: #f4f0e7;
+  --text-secondary: #c3c6ce;
+  --text-muted: #929bad;
+  --gold-500: #d8b36a;
+  --gold-300: #f0d59b;
+  --amber-700: #8c5b2f;
+  --success: #77b89a;
+  --warning: #e2b66a;
+  --danger: #e1847c;
+  --font-ui: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --radius-control: 10px;
+  --radius-card: 16px;
+  --radius-feature: 24px;
+}

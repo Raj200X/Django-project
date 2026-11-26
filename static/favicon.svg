@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <!-- Background Gradient -->
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#121522" />
+      <stop offset="100%" stop-color="#08090d" />
+    </linearGradient>
+
+    <!-- Metallic Gold Rim -->
+    <linearGradient id="goldRim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fde68a" stop-opacity="0.8" />
+      <stop offset="40%" stop-color="#f59e0b" stop-opacity="0.6" />
+      <stop offset="100%" stop-color="#92400e" stop-opacity="0.3" />
+    </linearGradient>
+
+    <!-- Primary Gold Surface -->
+    <linearGradient id="goldSurface" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fffbeb" />
+      <stop offset="25%" stop-color="#fde68a" />
+      <stop offset="60%" stop-color="#f59e0b" />
+      <stop offset="100%" stop-color="#d97706" />
+    </linearGradient>
+
+    <!-- Inner Core Glow -->
+    <radialGradient id="sparkGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fef08a" stop-opacity="1" />
+      <stop offset="50%" stop-color="#f59e0b" stop-opacity="0.7" />
+      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <!-- Squircle Base for High Contrast on both Light & Dark Browser Tabs -->
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="url(#bgGrad)" stroke="url(#goldRim)" stroke-width="1.75" />
+
+  <!-- Subtle Inner Inset Shadow / Border -->
+  <rect x="4" y="4" width="56" height="56" rx="12" fill="none" stroke="#ffffff" stroke-opacity="0.04" stroke-width="1" />
+
+  <!-- Hourglass Vault Capsule Motif -->
+  <!-- Top Archival Plate -->
+  <rect x="18" y="16" width="28" height="3.5" rx="1.75" fill="url(#goldSurface)" />
+  
+  <!-- Upper Chamber (Sealing Glass) -->
+  <path d="M 21 19.5 L 43 19.5 C 43 27, 36.5 30.5, 32 32 C 27.5 30.5, 21 27, 21 19.5 Z" 
+        fill="url(#goldSurface)" 
+        fill-opacity="0.18" 
+        stroke="url(#goldSurface)" 
+        stroke-width="1.75" 
+        stroke-linejoin="round" />
+
+  <!-- Upper Sand Level -->
+  <path d="M 24 23 L 40 23 C 38.5 27.5, 34 29.5, 32 30.5 C 30 29.5, 25.5 27.5, 24 23 Z" 
+        fill="url(#goldSurface)" 
+        fill-opacity="0.6" />
+
+  <!-- Central Temporal Spark Droplet -->
+  <circle cx="32" cy="32" r="3.5" fill="url(#sparkGlow)" />
+  <circle cx="32" cy="32" r="1.5" fill="#ffffff" />
+
+  <!-- Lower Chamber (Revealing Vault) -->
+  <path d="M 32 32 C 36.5 33.5, 43 37, 43 44.5 L 21 44.5 C 21 37, 27.5 33.5, 32 32 Z" 
+        fill="url(#goldSurface)" 
+        fill-opacity="0.18" 
+        stroke="url(#goldSurface)" 
+        stroke-width="1.75" 
+        stroke-linejoin="round" />
+
+  <!-- Lower Sand Mound (Preserved Memories) -->
+  <path d="M 23 44.5 C 25 39, 39 39, 41 44.5 Z" 
+        fill="url(#goldSurface)" 
+        fill-opacity="0.85" />
+
+  <!-- Bottom Archival Plate -->
+  <rect x="18" y="44.5" width="28" height="3.5" rx="1.75" fill="url(#goldSurface)" />
+
+  <!-- Ambient Light Sparkle Accent -->
+  <path d="M 44 14 L 45 16.5 L 47.5 17.5 L 45 18.5 L 44 21 L 43 18.5 L 40.5 17.5 L 43 16.5 Z" 
+        fill="#fde68a" 
+        fill-opacity="0.9" />
+</svg>

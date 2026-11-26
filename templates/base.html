@@ -1,0 +1,45 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" type="image/svg+xml" href="{% static 'favicon.svg' %}">
+  <link rel="apple-touch-icon" href="{% static 'favicon.svg' %}">
+  <title>{% block title %}TimeCapsule{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'css/tokens.css' %}">
+  <link rel="stylesheet" href="{% static 'css/app.css' %}">
+  <script defer src="{% static 'js/app.js' %}"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="{% url 'core:landing' %}" aria-label="TimeCapsule home"><span class="brand-mark" aria-hidden="true">✦</span><span>TimeCapsule</span></a>
+    <nav class="main-nav" aria-label="Primary navigation">
+      {% if request.user.is_authenticated %}
+        <a href="{% url 'core:dashboard' %}">Home</a>
+        <a href="{% url 'capsules:list' %}">My capsules</a>
+        <a href="{% url 'memories:timeline' %}">Timeline</a>
+        <a href="{% url 'notifications:list' %}">Notifications{% if unread_notification_count %}<span class="nav-count">{{ unread_notification_count }}</span>{% endif %}</a>
+      {% else %}
+        <a href="{% url 'core:about' %}">How it works</a>
+      {% endif %}
+    </nav>
+    <div class="header-actions">
+      {% if request.user.is_authenticated %}
+        <a class="avatar-link" href="{% url 'accounts:profile' %}" aria-label="Profile">{{ request.user.display_name|first|upper }}</a>
+        <form method="post" action="{% url 'accounts:logout' %}" class="inline-form">{% csrf_token %}<button class="button button-quiet button-small" type="submit">Sign out</button></form>
+      {% else %}
+        <a class="button button-quiet button-small" href="{% url 'accounts:login' %}">Sign in</a>
+        <a class="button button-primary button-small" href="{% url 'accounts:register' %}">Create account</a>
+      {% endif %}
+    </div>
+  </header>
+  <main id="main" class="site-main">
+    {% if messages %}<div class="messages" aria-live="polite">{% for message in messages %}<p class="message message-{{ message.tags|default:'info' }}">{{ message }}</p>{% endfor %}</div>{% endif %}
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="site-footer"><span>TimeCapsule</span><span>Write today. Discover tomorrow.</span><a href="{% url 'core:about' %}">About the experience</a></footer>
+</body>
+</html>
