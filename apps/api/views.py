@@ -150,6 +150,11 @@ def auth_register(request):
     if request.method != "POST":
         return json_err("Method not allowed", status=405)
     data = parse_body(request)
+    if "password" in data and "password1" not in data:
+        data["password1"] = data["password"]
+    if "password1" in data and "password2" not in data:
+        data["password2"] = data["password1"]
+
     form = RegistrationForm(data)
     if form.is_valid():
         user = form.save()
@@ -159,7 +164,14 @@ def auth_register(request):
             pass
         login(request, user)
         return json_ok({"user": format_user_payload(user)})
-    return json_err("Registration failed", details=form.errors.get_json_data())
+
+    first_err = "Registration failed"
+    errors_dict = form.errors.get_json_data()
+    for field, err_list in errors_dict.items():
+        if err_list and isinstance(err_list, list) and "message" in err_list[0]:
+            first_err = err_list[0]["message"]
+            break
+    return json_err(first_err, status=400, details=errors_dict)
 
 
 @csrf_exempt

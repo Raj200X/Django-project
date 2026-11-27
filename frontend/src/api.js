@@ -23,8 +23,16 @@ export async function request(endpoint, options = {}) {
     if (contentType && contentType.includes('application/json')) {
       const data = await res.json();
       if (!res.ok || !data.success) {
-        const errorMsg = data.error || (data.details ? JSON.stringify(data.details) : 'Request failed');
-        throw new Error(errorMsg);
+        let errorMsg = data.error;
+        if ((!errorMsg || errorMsg === 'Registration failed' || errorMsg === 'Request failed') && data.details) {
+          const firstKey = Object.keys(data.details)[0];
+          if (firstKey && Array.isArray(data.details[firstKey]) && data.details[firstKey][0]?.message) {
+            errorMsg = data.details[firstKey][0].message;
+          } else if (typeof data.details === 'string') {
+            errorMsg = data.details;
+          }
+        }
+        throw new Error(errorMsg || 'Request failed');
       }
       return data.data;
     }

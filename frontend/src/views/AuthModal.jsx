@@ -104,6 +104,9 @@ export function AuthModal({ isOpen, onClose }) {
               className="w-full px-3.5 py-2 rounded-lg bg-[#14161f] border border-white/[0.08] text-white text-xs focus:outline-none focus:border-[#c89a4b]"
               required
             />
+            {isRegister && (
+              <p className="text-[10px] text-stone-400 mt-1">Must be at least 10 characters.</p>
+            )}
           </div>
 
           <button
