@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TimeCapsule — Complete Project Documentation & Technical Report</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <script>mermaid.initialize({ startOnLoad: true, theme: 'dark' });</script>
+  <style>
+    :root {
+      --bg: #0c0d12;
+      --card-bg: #14161f;
+      --card-inner: #1a1d28;
+      --border: rgba(255, 255, 255, 0.1);
+      --border-accent: rgba(200, 154, 75, 0.35);
+      --gold: #c89a4b;
+      --gold-light: #e0b467;
+      --text: #e2e8f0;
+      --text-muted: #94a3b8;
+      --font-body: 'Plus Jakarta Sans', -apple-system, sans-serif;
+      --font-title: 'Playfair Display', Georgia, serif;
+      --font-code: 'JetBrains Mono', monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      line-height: 1.6;
+      padding: 32px 20px;
+    }
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    
+    /* Header & Navigation Bar */
+    .header-bar {
+      border: 1px solid var(--border-accent);
+      background: linear-gradient(180deg, rgba(200, 154, 75, 0.08) 0%, rgba(20, 22, 31, 0.95) 100%);
+      padding: 36px 32px;
+      border-radius: 16px;
+      margin-bottom: 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    }
+    .header-title h1 {
+      font-family: var(--font-title);
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: -0.02em;
+    }
+    .header-title p {
+      color: var(--gold);
+      font-size: 0.95rem;
+      margin-top: 4px;
+      font-weight: 500;
+    }
+    .actions-bar {
+      display: flex;
+      gap: 12px;
+    }
+    .btn {
+      background: var(--gold);
+      color: #0c0d12;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+      text-decoration: none;
+    }
+    .btn:hover {
+      background: var(--gold-light);
+      transform: translateY(-1px);
+    }
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.06);
+      color: #fff;
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    /* Bento Grid / Section Cards */
+    .section-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 30px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+    }
+    .section-card:hover {
+      border-color: rgba(200, 154, 75, 0.25);
+    }
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+    }
+    .section-header h2 {
+      font-family: var(--font-title);
+      font-size: 1.45rem;
+      color: #fff;
+      font-weight: 600;
+    }
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .badge-gold {
+      background: rgba(200, 154, 75, 0.15);
+      color: var(--gold);
+      border: 1px solid var(--border-accent);
+    }
+    .badge-blue {
+      background: rgba(56, 189, 248, 0.15);
+      color: #38bdf8;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+    .badge-green {
+      background: rgba(74, 222, 128, 0.15);
+      color: #4ade80;
+      border: 1px solid rgba(74, 222, 128, 0.3);
+    }
+
+    /* Key-Value Metrics & Bento Specs */
+    .bento-specs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-top: 18px;
+    }
+    .spec-item {
+      background: var(--card-inner);
+      border: 1px solid var(--border);
+      padding: 16px 18px;
+      border-radius: 10px;
+    }
+    .spec-label {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .spec-val {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: #fff;
+      margin-top: 4px;
+    }
+
+    /* Tables */
+    .table-container {
+      overflow-x: auto;
+      margin: 18px 0;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.88rem;
+    }
+    th {
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--gold);
+      padding: 12px 16px;
+      font-weight: 600;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    td {
+      padding: 12px 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      color: var(--text);
+    }
+    tr:last-child td {
+      border-bottom: none;
+    }
+    tr:hover td {
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    /* Diagrams */
+    .mermaid-box {
+      background: #111218;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 24px 16px;
+      margin: 20px 0;
+      text-align: center;
+      overflow-x: auto;
+    }
+
+    /* Code blocks */
+    pre, code {
+      font-family: var(--font-code);
+    }
+    pre {
+      background: #090a0f;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+      overflow-x: auto;
+      font-size: 0.84rem;
+      color: #cbd5e1;
+      margin: 14px 0;
+    }
+    code {
+      background: rgba(255, 255, 255, 0.08);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 0.82rem;
+      color: var(--gold);
+    }
+    pre code {
+      background: transparent;
+      padding: 0;
+      color: inherit;
+    }
+
+    /* Callout Alert */
+    .alert {
+      border-left: 4px solid var(--gold);
+      background: rgba(200, 154, 75, 0.08);
+      padding: 14px 18px;
+      border-radius: 0 8px 8px 0;
+      margin: 16px 0;
+      font-size: 0.88rem;
+    }
+    .alert-title {
+      font-weight: 600;
+      color: var(--gold);
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Print styling */
+    @media print {
+      body {
+        background: #fff;
+        color: #111;
+        padding: 0;
+      }
+      .header-bar {
+        background: #f8fafc;
+        border: 1px solid #cbd5e1;
+        box-shadow: none;
+      }
+      .header-title h1 { color: #0f172a; }
+      .actions-bar { display: none; }
+      .section-card {
+        background: #fff;
+        border: 1px solid #e2e8f0;
+        box-shadow: none;
+        page-break-inside: avoid;
+      }
+      .section-header h2 { color: #0f172a; }
+      th { background: #f1f5f9; color: #0f172a; }
+      td { color: #334155; }
+      pre { background: #f8fafc; border: 1px solid #e2e8f0; color: #1e293b; }
+      code { color: #b45309; }
+      .mermaid-box { background: #f8fafc; border: 1px solid #e2e8f0; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- Header Banner -->
+  <header class="header-bar">
+    <div class="header-title">
+      <h1>TimeCapsule Project Report</h1>
+      <p>Comprehensive System Architecture, Temporal Policy Engine & REST Documentation</p>
+    </div>
+    <div class="actions-bar">
+      <button onclick="window.print()" class="btn">
+        🖨️ Print / Save as PDF
+      </button>
+      <a href="PROJECT_DOCUMENTATION.md" class="btn btn-secondary">
+        📄 View Raw Markdown
+      </a>
+    </div>
+  </header>
+
+  <!-- Project Overview & Bento Specs -->
+  <section class="section-card">
+    <div class="section-header">
+      <h2>1. System Executive Summary</h2>
+      <span class="badge badge-gold">Production Ready</span>
+    </div>
+    <p>
+      <strong>TimeCapsule</strong> is a full-stack digital preservation platform engineered to protect letters, media assets, and future predictions inside temporal digital vaults. The platform strictly enforces a <strong>unidirectional time-lock</strong>: content cannot be read or leaked via API tampering, local clock alterations, or direct media path traversal until an authenticated UTC target date is reached.
+    </p>
+
+    <div class="bento-specs">
+      <div class="spec-item">
+        <div class="spec-label">Backend Engine</div>
+        <div class="spec-val">Django 5.2+ (Python 3.13)</div>
+      </div>
+      <div class="spec-item">
+        <div class="spec-label">Frontend Architecture</div>
+        <div class="spec-val">React 19 + Vite + Tailwind v4</div>
+      </div>
+      <div class="spec-item">
+        <div class="spec-label">Database Support</div>
+        <div class="spec-val">PostgreSQL 16 (psycopg 3) & SQLite</div>
+      </div>
+      <div class="spec-item">
+        <div class="spec-label">Storage Engine</div>
+        <div class="spec-val">Isolated Private Media Vault</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- High-Level Architecture -->
+  <section class="section-card">
+    <div class="section-header">
+      <h2>2. High-Level System Architecture</h2>
+      <span class="badge badge-blue">Topology</span>
+    </div>
+    <p>
+      Requests flow through a reverse proxy down to Gunicorn application workers. Static assets are served immediately by the edge/reverse-proxy, while dynamic API calls verify access against the temporal policy engine before reaching the database.
+    </p>
+
+    <div class="mermaid-box">
+      <pre class="mermaid">
+flowchart LR
+    Browser["Client Browser (React 19 UI)"] -->|"HTTPS / REST / Cookies"| Gateway["Reverse Proxy / Nginx"]
+    Gateway -->|"Static Assets & HTML"| ViteDist["/frontend/dist/"]
+    Gateway -->|"API Requests (/api/)"| WSGIServer["Gunicorn WSGI Application"]
+    WSGIServer --> CoreApp["Django Core & REST API"]
+    CoreApp --> Engine["RevealEngine (Policy Engine)"]
+    Engine --> PostgresDB[("PostgreSQL Database")]
+    CoreApp --> FileVault[("Private Media Storage (/private_media/)")]
+      </pre>
+    </div>
+  </section>
+
+  <!-- Database & Domain Models -->
+  <section class="section-card">
+    <div class="section-header">
+      <h2>3. Data Models & Entity Relationships</h2>
+      <span class="badge badge-green">Database Schema</span>
+    </div>
+    <p>
+      The database schema enforces data integrity through check constraints, unique token digests, and foreign key cascades.
+    </p>
+
+    <div class="mermaid-box">
+      <pre class="mermaid">
+erDiagram
+    User ||--o{ CapsuleMembership : "holds"
+    User ||--o{ Notification : "receives"
+    User ||--o{ ActivityLog : "triggers"
+    User ||--o{ CapsuleInvitation : "invites"
+    
+    Capsule ||--o{ CapsuleMembership : "contains"
+    Capsule ||--o{ CapsuleInvitation : "has"
+    Capsule ||--o{ ActivityLog : "tracks"
+    
+    CapsuleMembership ||--o| CapsuleContribution : "submits"
+    CapsuleMembership ||--o{ Reflection : "writes"
+    
+    CapsuleContribution ||--o{ CapsuleAttachment : "stores"
+    CapsuleContribution ||--o{ Prediction : "records"
+    Prediction ||--o{ Reflection : "evaluates"
+      </pre>
+    </div>
+
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>Model</th>
+            <th>Primary Key</th>
+            <th>Core Purpose & Constraints</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>User</code></td>
+            <td>UUIDv4</td>
+            <td>Email-based authentication (no usernames), display name, timezone, email verification token.</td>
+          </tr>
+          <tr>
+            <td><code>Capsule</code></td>
+            <td>UUIDv4</td>
+            <td>Archival container. Enforces <code>unlock_at >= contribution_deadline</code> via CheckConstraint.</td>
+          </tr>
+          <tr>
+            <td><code>CapsuleMembership</code></td>
+            <td>Auto ID</td>
+            <td>Connects Users to Capsules with roles (<code>creator</code>, <code>member</code>, <code>viewer</code>).</td>
+          </tr>
+          <tr>
+            <td><code>CapsuleContribution</code></td>
+            <td>UUIDv4</td>
+            <td>Private letters and group messages with state tracking (<code>draft</code> vs <code>submitted</code>).</td>
+          </tr>
+          <tr>
+            <td><code>CapsuleAttachment</code></td>
+            <td>UUIDv4</td>
+            <td>Storage key pointer, sanitized name, MIME type, SHA-256 digest, positive size constraint.</td>
+          </tr>
+          <tr>
+            <td><code>Prediction</code></td>
+            <td>UUIDv4</td>
+            <td>Forecast statements made before vault seal, later verified via <code>Reflection</code>.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- RevealEngine Policy -->
+  <section class="section-card">
+    <div class="section-header">
+      <h2>4. Temporal Sealing Engine (RevealEngine)</h2>
+      <span class="badge badge-gold">Security Core</span>
+    </div>
+    <p>
+      The state machine controls accessibility. No client or collaborator can read other members' contributions or download sealed attachments until the exact second <code>unlock_at</code> is reached.
+    </p>
+
+    <div class="mermaid-box">
+      <pre class="mermaid">
+stateDiagram-v2
+    [*] --> Draft : Capsule Initialized
+    Draft --> Accepting : Creator Publishes Vault
+    Accepting --> Sealed : now() >= contribution_deadline
+    Sealed --> Revealed : now() >= unlock_at
+    Draft --> Cancelled : Creator Cancels
+    Accepting --> Cancelled : Creator Cancels
+    Revealed --> [*] : Permanent Preservation
+      </pre>
+    </div>
+
+    <div class="alert">
+      <div class="alert-title">🔒 Unidirectional Temporal Lock</div>
+      All temporal comparisons evaluate UTC timestamps directly on the server via <code>database_now()</code>. Client-side device clock manipulation has zero impact on server access decisions.
+    </div>
+
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>Resource Type</th>
+            <th>Draft Phase</th>
+            <th>Accepting Phase</th>
+            <th>Sealed Phase</th>
+            <th>Revealed Phase</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Capsule Metadata</strong></td>
+            <td>Creator only</td>
+            <td>Active Members</td>
+            <td>Active Members</td>
+            <td>Public / Members</td>
+          </tr>
+          <tr>
+            <td><strong>Own Contribution</strong></td>
+            <td>Editable</td>
+            <td>Editable</td>
+            <td>Read-Only (Author)</td>
+            <td>Viewable</td>
+          </tr>
+          <tr>
+            <td><strong>Other Members' Letters</strong></td>
+            <td>⛔ Blocked</td>
+            <td>⛔ Blocked</td>
+            <td>⛔ Blocked</td>
+            <td>✅ Viewable</td>
+          </tr>
+          <tr>
+            <td><strong>Attachment Files</strong></td>
+            <td>Author only</td>
+            <td>Author only</td>
+            <td>⛔ Blocked to all</td>
+            <td>✅ Downloadable</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Private Media Pipeline -->
+  <section class="section-card">
+    <div class="section-header">
+      <h2>5. Image & File Storage Architecture</h2>
+      <span class="badge badge-blue">File Vault</span>
+    </div>
+    <p>
+      Images and attachments are never stored in raw database columns, nor in public static directories. They follow an isolated pipeline:
+    </p>
+
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>Step</th>
+            <th>Action</th>
+            <th>Implementation Details</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. Magic Byte Inspection</strong></td>
+            <td>Sniff File Header</td>
+            <td>Inspects initial 32 bytes (e.g. <code>\xff\xd8\xff</code> for JPEG, <code>\x89PNG</code> for PNG). Rejects renamed scripts.</td>
+          </tr>
+          <tr>
+            <td><strong>2. SHA-256 Checksum</strong></td>
+            <td>Compute Digest</td>
+            <td>Calculates SHA-256 hash across chunks for data integrity and deduplication.</td>
+          </tr>
+          <tr>
+            <td><strong>3. Isolated Disk Write</strong></td>
+            <td>Private Vault Storage</td>
+            <td>Saves to <code>/private_media/attachments/&lt;uuid4&gt;.ext</code> completely outside the web root.</td>
+          </tr>
+          <tr>
+            <td><strong>4. Database Metadata</strong></td>
+            <td>Postgres Row</td>
+            <td>Stores <code>storage_key</code> string, original name, mime type, and byte size in <code>CapsuleAttachment</code>.</td>
+          </tr>
+          <tr>
+            <td><strong>5. Gated Streaming</strong></td>
+            <td>FileResponse</td>
+            <td>Files can only be downloaded via <code>/api/attachments/&lt;id&gt;/download/</code> after <code>can_access_attachment()</code> verifies the vault is unlocked.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- REST API -->
+  <section class="section-card">
+    <div class="section-header">
+      <h2>6. RESTful API Endpoints</h2>
+      <span class="badge badge-gold">API Reference</span>
+    </div>
+
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>HTTP Method</th>
+            <th>Endpoint</th>
+            <th>Description & Access Rules</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>POST</code></td>
+            <td><code>/api/auth/register/</code></td>
+            <td>Registers new account (auto maps password confirmation; validates length &gt;= 10).</td>
+          </tr>
+          <tr>
+            <td><code>POST</code></td>
+            <td><code>/api/auth/login/</code></td>
+            <td>Authenticates user and sets session cookie (<code>sessionid</code>).</td>
+          </tr>
+          <tr>
+            <td><code>GET</code></td>
+            <td><code>/api/auth/me/</code></td>
+            <td>Returns current user payload and unread notification counter.</td>
+          </tr>
+          <tr>
+            <td><code>GET</code></td>
+            <td><code>/api/capsules/</code></td>
+            <td>Returns all capsules the authenticated user participates in or created.</td>
+          </tr>
+          <tr>
+            <td><code>POST</code></td>
+            <td><code>/api/capsules/create/</code></td>
+            <td>Creates a new capsule with title, kind, deadlines, and privacy settings.</td>
+          </tr>
+          <tr>
+            <td><code>GET</code></td>
+            <td><code>/api/capsules/&lt;id&gt;/reveal/</code></td>
+            <td>Returns unlocked letters, predictions, and media links (HTTP 403 if sealed).</td>
+          </tr>
+          <tr>
+            <td><code>POST</code></td>
+            <td><code>/api/capsules/&lt;id&gt;/contribute/</code></td>
+            <td>Uploads memories, letters, predictions, and attachments via multipart form data.</td>
+          </tr>
+          <tr>
+            <td><code>GET</code></td>
+            <td><code>/api/attachments/&lt;id&gt;/download/</code></td>
+            <td>Streams file bytes if reveal permissions pass (HTTP 403 if sealed).</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Bento UI & Design System -->
+  <section class="section-card">
+    <div class="section-header">
+      <h2>7. Frontend & Bento Grid Design System</h2>
+      <span class="badge badge-green">UI / UX</span>
+    </div>
+    <p>
+      The user interface adheres to the <strong>Dark Luxe Archival</strong> standard:
+    </p>
+    <div class="bento-specs">
+      <div class="spec-item">
+        <div class="spec-label">Color Palette</div>
+        <div class="spec-val">Obsidian (#0c0d12) & Aged Gold (#c89a4b)</div>
+      </div>
+      <div class="spec-item">
+        <div class="spec-label">Headings & Titles</div>
+        <div class="spec-val">Playfair Display (Serif)</div>
+      </div>
+      <div class="spec-item">
+        <div class="spec-label">Body Typography</div>
+        <div class="spec-val">Plus Jakarta Sans</div>
+      </div>
+      <div class="spec-item">
+        <div class="spec-label">Celebration FX</div>
+        <div class="spec-val">Canvas Confetti & Framer Motion</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Production Deployment -->
+  <section class="section-card">
+    <div class="section-header">
+      <h2>8. Production Deployment Guide</h2>
+      <span class="badge badge-blue">Operations</span>
+    </div>
+    <p>Steps to deploy this repository to production (Render, Railway, or Ubuntu VPS):</p>
+    <pre><code># 1. Build React frontend bundle
+cd frontend && npm install && npm run build && cd ..
+
+# 2. Collect static files for Django
+python3 manage.py collectstatic --noinput
+
+# 3. Apply database migrations to PostgreSQL
+python3 manage.py migrate
+
+# 4. Start production WSGI server
+gunicorn config.wsgi:application --bind 0.0.0.0:8000 --workers 3</code></pre>
+  </section>
+
+  <!-- Footer -->
+  <footer style="text-align: center; padding: 24px 0 10px; color: var(--text-muted); font-size: 0.8rem; border-top: 1px solid var(--border);">
+    TimeCapsule Digital Archival System • Generated for Technical Presentation & Project Review
+  </footer>
+
+</div>
+
+</body>
+</html>
